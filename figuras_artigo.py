@@ -59,7 +59,7 @@ def _sensor(ax, x, y):
 def _pulsos(ax, x0, y):
     ax.annotate("", xy=(x0 + 0.7, y + 0.18), xytext=(x0, y + 0.18),
                 arrowprops=dict(arrowstyle="->", color="#c0392b", lw=0.9))
-    ax.text(x0 + 0.35, y + 0.27, "símbolos", ha="center", va="bottom", color="#c0392b")
+    ax.text(x0 + 0.35, y + 0.27, "sinal", ha="center", va="bottom", color="#c0392b")
 
 
 def figura_topologias() -> None:
