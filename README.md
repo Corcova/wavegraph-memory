@@ -34,6 +34,7 @@ Comments and console messages in the code are in Portuguese.
 | `tolerancia_fabricacao.py` | Fabrication tolerance (96 devices) and calibration modes; internal losses. | `resultados/metricas_tolerancia_fabricacao.json`, figure 11 |
 | `estresse_modelo.py` | Stress tests E1–E8: noise, blackout length, symbol period, jitter, pulse width, drift, calibration restarts, image content. | `resultados/metricas_estresse_modelo.json`, figure 12 |
 | `calibracao_multipulso.py` | Calibration with K averaged test pulses. | `resultados/metricas_calibracao_multipulso.json`, figure 13 |
+| `figuras_artigo.py` | Manuscript figures (IEEE format): network schematics and C2 reconstructions recomputed on the PDE. | `figuras/artigo_fig1_topologias.pdf`, `figuras/artigo_fig2_reconstrucao_c2.pdf` |
 
 ## Reproducing the results
 
@@ -48,6 +49,7 @@ python validacao_topologia_estrela.py
 python tolerancia_fabricacao.py
 python estresse_modelo.py
 python calibracao_multipulso.py
+python figuras_artigo.py
 ```
 
 All random draws use fixed seeds, so the metrics are deterministic. The last
@@ -56,3 +58,7 @@ minutes to about half an hour on a desktop machine.
 
 Results are written to `resultados/` (JSON) and figures to `figuras/` (PNG).
 The files in this repository are the outputs used in the manuscript.
+
+## License
+
+MIT. See `LICENSE`.
