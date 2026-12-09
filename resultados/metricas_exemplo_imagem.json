@@ -1,0 +1,262 @@
+{
+  "A_completo": {
+    "descricao": "Cenário A: Completo (0% oculto)",
+    "dt_sep_s": 0.8,
+    "n_pixels_ocultos": 0,
+    "frac_tempo_observado": 1.0,
+    "modelos": {
+      "passivo": {
+        "rmse_global": 0.004217880770252817,
+        "psnr_global_db": 47.498114018498384,
+        "rmse_oculto": 0.0,
+        "psnr_oculto_db": null,
+        "rmse_observado": 0.004217880770252817,
+        "cond_phi_obs": 1.0016065662640912
+      },
+      "din_g0": {
+        "rmse_global": 0.01207226071687232,
+        "psnr_global_db": 38.36422787903581,
+        "rmse_oculto": 0.0,
+        "psnr_oculto_db": null,
+        "rmse_observado": 0.01207226071687232,
+        "cond_phi_obs": 2.302374476153501
+      },
+      "din_g2": {
+        "rmse_global": 0.013409280782839794,
+        "psnr_global_db": 37.451890304892615,
+        "rmse_oculto": 0.0,
+        "psnr_oculto_db": null,
+        "rmse_observado": 0.013409280782839794,
+        "cond_phi_obs": 1.8732363045427958
+      }
+    }
+  },
+  "B1_apagao_1px": {
+    "descricao": "Cenário B1: Apagões de 1 px (25% oculto)",
+    "dt_sep_s": 0.8,
+    "n_pixels_ocultos": 64,
+    "frac_tempo_observado": 0.7445818993581992,
+    "modelos": {
+      "passivo": {
+        "rmse_global": 0.20713143386339858,
+        "psnr_global_db": 13.675079768388805,
+        "rmse_oculto": 0.4141993199420578,
+        "psnr_oculto_db": 7.655812369867942,
+        "rmse_observado": 0.004189150143195061,
+        "cond_phi_obs": 122.64973240501449,
+        "rmse_oculto_normalizado": 1.094943092652109,
+        "snr_direcoes_bloco": [
+          1.9862998575759825
+        ],
+        "direcoes_observaveis": 0
+      },
+      "din_g0": {
+        "rmse_global": 0.016352064690636187,
+        "psnr_global_db": 35.72854806846786,
+        "rmse_oculto": 0.014868644951819245,
+        "psnr_oculto_db": 36.55457217867013,
+        "rmse_observado": 0.016817485700739602,
+        "cond_phi_obs": 3.085735387779204,
+        "rmse_oculto_normalizado": 0.0393055210456854,
+        "snr_direcoes_bloco": [
+          77.87496879028302
+        ],
+        "direcoes_observaveis": 1
+      },
+      "din_g2": {
+        "rmse_global": 0.01777955375224703,
+        "psnr_global_db": 35.001582871105505,
+        "rmse_oculto": 0.01735107635586969,
+        "psnr_oculto_db": 35.21347158067204,
+        "rmse_observado": 0.017920103011319858,
+        "cond_phi_obs": 2.4075468708196928,
+        "rmse_oculto_normalizado": 0.04586787155661321,
+        "snr_direcoes_bloco": [
+          62.69509527578403
+        ],
+        "direcoes_observaveis": 1
+      }
+    },
+    "rmse_trivial_oculto": 0.37828387860670243,
+    "bloco_representativo": [
+      130
+    ]
+  },
+  "B2_apagao_2px_quad": {
+    "descricao": "Cenário B2: Apagões de 2 px (Δt=0,80 s)",
+    "dt_sep_s": 0.8,
+    "n_pixels_ocultos": 64,
+    "frac_tempo_observado": 0.7532322574644219,
+    "modelos": {
+      "passivo": {
+        "rmse_global": 0.28602538158287116,
+        "psnr_global_db": 10.871908526770168,
+        "rmse_oculto": 0.5720030548804259,
+        "psnr_oculto_db": 4.852033035532207,
+        "rmse_observado": 0.004265397440199775,
+        "cond_phi_obs": 326.9086815102864,
+        "rmse_oculto_normalizado": 0.9597736935526762,
+        "snr_direcoes_bloco": [
+          1.8407182596560023,
+          0.7464203994903587
+        ],
+        "direcoes_observaveis": 0
+      },
+      "din_g0": {
+        "rmse_global": 0.03107406396787417,
+        "psnr_global_db": 30.15203889151216,
+        "rmse_oculto": 0.05233639688866343,
+        "psnr_oculto_db": 25.623923595418674,
+        "rmse_observado": 0.01935020556850705,
+        "cond_phi_obs": 7.813681992280378,
+        "rmse_oculto_normalizado": 0.0878161340581858,
+        "snr_direcoes_bloco": [
+          78.6614687981134,
+          38.49883734062578
+        ],
+        "direcoes_observaveis": 2
+      },
+      "din_g2": {
+        "rmse_global": 0.04028478091454535,
+        "psnr_global_db": 27.897179877763797,
+        "rmse_oculto": 0.07238902691675156,
+        "psnr_oculto_db": 22.8065452259683,
+        "rmse_observado": 0.02042288810279198,
+        "cond_phi_obs": 8.271729773373721,
+        "rmse_oculto_normalizado": 0.12146278440960169,
+        "snr_direcoes_bloco": [
+          62.91676899775679,
+          24.27097990731996
+        ],
+        "direcoes_observaveis": 2
+      }
+    },
+    "rmse_trivial_oculto": 0.5959770086666083,
+    "bloco_representativo": [
+      131,
+      132
+    ]
+  },
+  "C1_apagao_2px_colinear": {
+    "descricao": "Cenário C1: Colinearidade (2 px, Δt=1,05 s)",
+    "dt_sep_s": 1.05,
+    "n_pixels_ocultos": 64,
+    "frac_tempo_observado": 0.7819068799770428,
+    "modelos": {
+      "passivo": {
+        "rmse_global": 0.26231264941715166,
+        "psnr_global_db": 11.623615321276514,
+        "rmse_oculto": 0.5245762495416072,
+        "psnr_oculto_db": 5.603827524113482,
+        "rmse_observado": 0.004141762661942119,
+        "cond_phi_obs": 325.7059771387281,
+        "rmse_oculto_normalizado": 0.8801954469942599,
+        "snr_direcoes_bloco": [
+          2.2240703283659813,
+          0.7464203994901975
+        ],
+        "direcoes_observaveis": 0
+      },
+      "din_g0": {
+        "rmse_global": 0.19775056884166473,
+        "psnr_global_db": 14.077645171074415,
+        "rmse_oculto": 0.39461753478054806,
+        "psnr_oculto_db": 8.076472416687228,
+        "rmse_observado": 0.01525506639918749,
+        "cond_phi_obs": 161.86698424655484,
+        "rmse_oculto_normalizado": 0.6621355002660825,
+        "snr_direcoes_bloco": [
+          86.2634196757297,
+          0.9520316662650229
+        ],
+        "direcoes_observaveis": 1
+      },
+      "din_g2": {
+        "rmse_global": 0.19357037038579764,
+        "psnr_global_db": 14.263222378852372,
+        "rmse_oculto": 0.38612463509317574,
+        "psnr_oculto_db": 8.265449782400086,
+        "rmse_observado": 0.016183523919317815,
+        "cond_phi_obs": 92.97295147092497,
+        "rmse_oculto_normalizado": 0.647885118852253,
+        "snr_direcoes_bloco": [
+          66.61228324219603,
+          1.2750002962432576
+        ],
+        "direcoes_observaveis": 1
+      }
+    },
+    "rmse_trivial_oculto": 0.5959770086666083,
+    "bloco_representativo": [
+      131,
+      132
+    ]
+  },
+  "C2_apagao_5px_longo": {
+    "descricao": "Cenário C2: Apagões de 5 px (Δt=0,80 s)",
+    "dt_sep_s": 0.8,
+    "n_pixels_ocultos": 20,
+    "frac_tempo_observado": 0.9245651567296066,
+    "modelos": {
+      "passivo": {
+        "rmse_global": 0.10655666677760593,
+        "psnr_global_db": 19.448387464439037,
+        "rmse_oculto": 0.380953165010126,
+        "psnr_oculto_db": 8.382568277980422,
+        "rmse_observado": 0.004218838638648754,
+        "cond_phi_obs": 89338051679728.94,
+        "rmse_oculto_normalizado": 0.9444745426908424,
+        "snr_direcoes_bloco": [
+          1.8407182596560023,
+          0.7464203994903589,
+          2.0326245940297383e-11,
+          5.157262512008501e-12,
+          3.5726474253500326e-12
+        ],
+        "direcoes_observaveis": 0
+      },
+      "din_g0": {
+        "rmse_global": 0.09733457542082824,
+        "psnr_global_db": 20.234657223992713,
+        "rmse_oculto": 0.34531050549444103,
+        "psnr_oculto_db": 9.235804175329953,
+        "rmse_observado": 0.013110046998877457,
+        "cond_phi_obs": 1494.3977088018482,
+        "rmse_oculto_normalizado": 0.8561078151287623,
+        "snr_direcoes_bloco": [
+          82.41072984030929,
+          40.303639930926344,
+          0.2088961337071018,
+          0.1629653803638175,
+          0.1387462872770394
+        ],
+        "direcoes_observaveis": 2
+      },
+      "din_g2": {
+        "rmse_global": 0.09625564546550526,
+        "psnr_global_db": 20.33147578753406,
+        "rmse_oculto": 0.3407803577144932,
+        "psnr_oculto_db": 9.350508910856117,
+        "rmse_observado": 0.014446448836233531,
+        "cond_phi_obs": 8240.336096501973,
+        "rmse_oculto_normalizado": 0.8448764889559651,
+        "snr_direcoes_bloco": [
+          64.2301502543191,
+          24.76847481736141,
+          0.11562116283839957,
+          0.01995395298415661,
+          0.017305288891924907
+        ],
+        "direcoes_observaveis": 2
+      }
+    },
+    "rmse_trivial_oculto": 0.4033493204854167,
+    "bloco_representativo": [
+      149,
+      150,
+      151,
+      152,
+      153
+    ]
+  }
+}

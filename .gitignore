@@ -1,0 +1,12 @@
+# Research notes and literature review (kept private)
+*.md
+!README.md
+verificar_oa_bib.py
+resultados/bib_openalex_verificacao.json
+
+# OS / sync / Python artifacts
+desktop.ini
+**/desktop.ini
+__pycache__/
+*.pyc
+.venv/
