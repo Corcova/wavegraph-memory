@@ -1,0 +1,9 @@
+Y_m4                   dx=0.04,cfl=0.5  dt 10.00 ms | erro h 8.44e-03 (cauda 6.86e-03) | polos [-0.7493+5.9546j] | PSNR 38.24 | eps 0.9158 | smin 0.07
+Y_m4                   dx=0.02,cfl=0.5  dt 5.00 ms | erro h 1.69e-03 (cauda 1.37e-03) | polos [-0.7498+5.9533j] | PSNR 38.24 | eps 0.9022 | smin 0.02
+Y_m4                   dx=0.01,cfl=0.5  dt 2.50 ms | erro h 0.00e+00 (cauda 0.00e+00) | polos [-0.75+5.953j] | PSNR 38.24 | eps 0.9024 | smin 0.00
+Y_m4                   dx=0.02,cfl=0.25 dt 2.50 ms | erro h 2.36e-03 (cauda 2.12e-03) | polos [-0.7498+5.9532j] | PSNR 38.24 | eps 0.9000 | smin 0.02
+estrela_dimensionada   dx=0.04,cfl=0.5  dt 10.00 ms | erro h 1.50e-02 (cauda 5.71e-03) | polos [-0.1369+4.5813j -0.1375+5.8912j -0.1366+7.2016j] | PSNR 45.90 | eps 0.0325 | smin 62.89
+estrela_dimensionada   dx=0.02,cfl=0.5  dt 5.00 ms | erro h 2.99e-03 (cauda 1.14e-03) | polos [-0.137 +4.5812j -0.1375+5.8908j -0.1366+7.2005j] | PSNR 45.89 | eps 0.0324 | smin 62.82
+estrela_dimensionada   dx=0.01,cfl=0.5  dt 2.50 ms | erro h 0.00e+00 (cauda 0.00e+00) | polos [-0.137 +4.5811j -0.1375+5.8907j -0.1366+7.2002j] | PSNR 45.88 | eps 0.0324 | smin 62.80
+estrela_dimensionada   dx=0.02,cfl=0.25 dt 2.50 ms | erro h 4.07e-03 (cauda 2.47e-03) | polos [-0.137 +4.5811j -0.1375+5.8907j -0.1366+7.2002j] | PSNR 45.89 | eps 0.0325 | smin 62.81
+ok

@@ -1,0 +1,14 @@
+[deriva30] 73 simulações de EDP em 7 processos...
+  EDP pronta em 26 s
+[deriva30] 73 calibrações...
+  calibrações prontas em 202 s
+sem deriva: nominal 0.0469 | base p10/50/90 [0.0437, 0.0507, 0.0774]
+modo comum (k)       δ=0.001  sem recal [0.044, 0.058, 0.096] agreg 0.059 | recal [0.046, 0.056, 0.096]
+modo comum (k)       δ=0.003  sem recal [0.05, 0.091, 0.177] agreg 0.088 | recal [0.04, 0.051, 0.106]
+modo comum (k)       δ=0.01   sem recal [0.121, 0.344, 0.549] agreg 0.344 | recal [0.047, 0.074, 0.114]
+modo comum (k)       δ=0.03   sem recal [0.326, 0.944, 2.041] agreg 0.950 | recal [0.038, 0.041, 0.12]
+aleatória (m,k,ℓ)    δ=0.001  sem recal [0.046, 0.08, 0.113] agreg 0.076 | recal [0.04, 0.072, 0.087]
+aleatória (m,k,ℓ)    δ=0.003  sem recal [0.068, 0.148, 0.275] agreg 0.140 | recal [0.043, 0.049, 0.098]
+aleatória (m,k,ℓ)    δ=0.01   sem recal [0.292, 0.508, 1.399] agreg 0.512 | recal [0.045, 0.064, 0.127]
+aleatória (m,k,ℓ)    δ=0.03   sem recal [0.335, 0.646, 1.916] agreg 0.648 | recal [0.039, 0.049, 0.093]
+tempo total 292 s

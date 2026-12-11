@@ -13,7 +13,8 @@ that store it.
 
 ## Requirements
 
-Python 3.11 or later, with the packages in `requirements.txt`:
+The manuscript results were produced with Python 3.11.0, NumPy 2.4.6,
+SciPy 1.17.1 and Matplotlib 3.11.0, pinned in `requirements.txt`:
 
 ```
 pip install -r requirements.txt
@@ -34,7 +35,15 @@ Comments and console messages in the code are in Portuguese.
 | `tolerancia_fabricacao.py` | Fabrication tolerance (96 devices) and calibration modes; internal losses. | `resultados/metricas_tolerancia_fabricacao.json`, figure 11 |
 | `estresse_modelo.py` | Stress tests E1–E8: noise, blackout length, symbol period, jitter, pulse width, drift, calibration restarts, image content. | `resultados/metricas_estresse_modelo.json`, figure 12 |
 | `calibracao_multipulso.py` | Calibration with K averaged test pulses. | `resultados/metricas_calibracao_multipulso.json`, figure 13 |
-| `figuras_artigo.py` | Manuscript figures (IEEE format): network schematics and C2 reconstructions recomputed on the PDE. | `figuras/artigo_fig1_topologias.pdf`, `figuras/artigo_fig2_reconstrucao_c2.pdf` |
+| `recalculo_etapa2.py` | Final protocol: Tikhonov solved as an augmented least-squares system, effective operator `P⊥ Φ_OK` for `N_obs`, 30 paired noise seeds (1000–1029), median and IQR, union of C2 blocks, ablation. | `resultados/metricas_etapa2.json` |
+| `recalculo_etapa2b.py` | Stub-length sweep and decay-rate sweep under the final protocol. | `resultados/metricas_etapa2b.json` |
+| `fabricacao_50.py` | Fabrication tolerance with 50 devices per level and calibration modes. | `resultados/metricas_fabricacao_50.json` |
+| `estrelas_gerais.py` | Stars with `(N_v, B)` = (2,3), (3,5), (4,7): design, PDE check and block sweep. Configurations can be passed as arguments, e.g. `python estrelas_gerais.py 2,3 4,7`; each is saved separately. | `resultados/metricas_estrela_{N}_{B}.json` |
+| `deriva_30.py` | Post-calibration drift (common-mode in `k_v` and random in `m, k, ℓ`) on 8 devices with 5% fabrication error, under the final protocol (30 paired seeds, augmented solver). | `resultados/metricas_deriva_30.json` |
+| `convergencia_edp.py` | Mesh convergence (Δx = 0.04, 0.02, 0.01 m). | `resultados/metricas_convergencia_edp.json` |
+| `reduzido_efetivo.py` | Reduced modal model evaluated on the effective operator (prediction vs observed margin). | `resultados/metricas_reduzido_efetivo.json` |
+| `figuras_artigo.py` | Network schematics and C2 reconstructions (supplement Fig. S1). | `figuras/artigo_fig1_topologias.pdf`, `figuras/artigo_fig2_reconstrucao_c2.pdf` |
+| `figura_problema.py`, `figura_nos.py`, `figura_fluxo.py`, `figura_resultados.py` | Manuscript figures (problem setup, Vandermonde nodes, method overview, results). | `figuras/artigo_fig*.png` |
 
 ## Reproducing the results
 
@@ -49,12 +58,26 @@ python validacao_topologia_estrela.py
 python tolerancia_fabricacao.py
 python estresse_modelo.py
 python calibracao_multipulso.py
+python recalculo_etapa2.py
+python recalculo_etapa2b.py
+python fabricacao_50.py
+python estrelas_gerais.py
+python deriva_30.py
+python convergencia_edp.py
+python reduzido_efetivo.py
 python figuras_artigo.py
+python figura_problema.py
+python figura_nos.py
+python figura_fluxo.py
+python figura_resultados.py
 ```
 
-All random draws use fixed seeds, so the metrics are deterministic. The last
-three scripts run many PDE simulations in parallel and take from several
-minutes to about half an hour on a desktop machine.
+All random draws use fixed seeds, so the metrics are deterministic. The noise
+realizations of the final protocol use the paired seeds 1000–1029, and the
+illustrative figures use the first of them. The PDE scripts run many
+simulations in parallel and take from several minutes to about an hour on a
+desktop machine; `estrelas_gerais.py` is faster when its three configurations
+are run as separate processes.
 
 Results are written to `resultados/` (JSON) and figures to `figuras/` (PNG).
 The files in this repository are the outputs used in the manuscript.

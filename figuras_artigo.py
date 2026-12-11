@@ -18,6 +18,7 @@ from matplotlib.patches import Rectangle
 from exemplo_transmissao_imagem import blocos_ocultos_cenario, gerar_digito_5_16x16
 from validacao_topologia_estrela import (
     DT_SEP,
+    SIGMA_RUIDO,
     avaliar,
     grafo_estrela,
     grafo_y,
@@ -107,24 +108,37 @@ def figura_topologias() -> None:
 
 
 def figura_reconstrucao_c2() -> dict:
+    """Fig. S1: uma realização do ruído (primeira semente pareada), com a mediana de ε em 30
+    realizações e o N_obs efetivo lidos de resultados/metricas_etapa2.json."""
+    import json
+    from exemplo_transmissao_imagem import blocos_para_mascara_temporal, construir_matriz_imagem
+    from recalculo_etapa2 import SEEDS, tik_aumentado
+
+    est = json.loads((FIG_DIR.parent / "resultados" / "metricas_etapa2.json").read_text(encoding="utf-8"))
+    est = est["cenarios"]["C2"]
     a_true = gerar_digito_5_16x16().ravel()
     ms_p, ks_p = projetar_estrela(0.4)
     ms_i, ks_i = projetar_ingenuo()
     redes = [
-        ("Y passiva", grafo_y(0.0, 0.0)),
-        ("Y dinâmica", grafo_y(4.0, 144.0)),
-        ("Estrela ingênua", grafo_estrela(ms_i, ks_i, 0.4)),
-        ("Estrela projetada", grafo_estrela(ms_p, ks_p, 0.4)),
+        ("passive Y", "Y_passivo", grafo_y(0.0, 0.0)),
+        ("dynamic Y", "Y_m4", grafo_y(4.0, 144.0)),
+        ("naive star", "estrela_ingenua", grafo_estrela(ms_i, ks_i, 0.4)),
+        ("designed star", "estrela_dimensionada", grafo_estrela(ms_p, ks_p, 0.4)),
     ]
     blocos = blocos_ocultos_cenario("C2_apagao_5px_longo")
-    paineis = [("Original", a_true, None)]
+    paineis = [("original", a_true, None)]
     metricas = {}
-    for nome, g in redes:
+    for nome, chave, g in redes:
         t_h, h = resposta_edp(g)
-        r = avaliar(t_h, h, a_true, "C2_apagao_5px_longo", DT_SEP)
-        paineis.append((nome, r["a_hat"], r))
-        metricas[nome] = {"eps": r["rmse_oculto_normalizado"], "nobs": r["direcoes_observaveis"]}
-        print(f"[{nome}] eps = {r['rmse_oculto_normalizado']:.3f}, N_obs = {r['direcoes_observaveis']}/5")
+        t_g, phi = construir_matriz_imagem(t_h, h, a_true.size, DT_SEP)
+        phi = np.nan_to_num(phi)
+        obs, _ = blocos_para_mascara_temporal(t_g, blocos, DT_SEP)
+        y = phi @ a_true + np.random.default_rng(int(SEEDS[0])).normal(0.0, SIGMA_RUIDO, len(t_g))
+        a_hat = tik_aumentado(phi[obs], y[obs][:, None], SIGMA_RUIDO**2)[:, 0]
+        r = {"eps": est[chave]["eps_K"]["mediana"], "nobs": est[chave]["n_obs_efetivo"]}
+        paineis.append((nome, a_hat, r))
+        metricas[nome] = r
+        print(f"[{nome}] eps mediana = {r['eps']:.3f}, N_obs efetivo = {r['nobs']}/5")
 
     fig, axes = plt.subplots(1, 5, figsize=(PAGE_W, 1.75))
     for i, (ax, (nome, img, r)) in enumerate(zip(axes, paineis)):
@@ -135,11 +149,7 @@ def figura_reconstrucao_c2() -> dict:
         ax.set_xticks([])
         ax.set_yticks([])
         rotulo = f"({chr(ord('a') + i)}) {nome}"
-        if r is not None:
-            rotulo += "\n" + rf"$\varepsilon_\mathcal{{K}}={r['rmse_oculto_normalizado']:.2f}$, " \
-                      rf"{r['direcoes_observaveis']}/5"
-        else:
-            rotulo += "\n "
+        rotulo += ("\n" + rf"$\varepsilon_\mathcal{{K}}={r['eps']:.3f}$, $N_{{\rm obs}}={r['nobs']}/5$") if r else "\n "
         ax.set_title(rotulo, pad=3)
     fig.subplots_adjust(left=0.005, right=0.995, top=0.80, bottom=0.01, wspace=0.06)
     fig.savefig(FIG_DIR / "artigo_fig2_reconstrucao_c2.pdf")

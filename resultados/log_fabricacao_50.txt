@@ -1,0 +1,14 @@
+306 dispositivos em 7 processos
+eps=0.005: dθ 1.1 | 5/5 1.00 | smin p10 61.6 | nominal 0.152[0.092,0.214] calibrado 0.395[0.359,0.431] parametrico 0.047[0.039,0.060] exato 0.032[0.028,0.038] | falhas 0
+eps=0.01: dθ 2.3 | 5/5 1.00 | smin p10 60.6 | nominal 0.278[0.198,0.389] calibrado 0.390[0.365,0.435] parametrico 0.047[0.041,0.061] exato 0.032[0.027,0.036] | falhas 0
+eps=0.02: dθ 4.4 | 5/5 1.00 | smin p10 58.7 | nominal 0.513[0.307,0.628] calibrado 0.381[0.354,0.422] parametrico 0.044[0.038,0.060] exato 0.032[0.029,0.035] | falhas 0
+eps=0.05: dθ 11.3 | 5/5 1.00 | smin p10 45.6 | nominal 0.859[0.664,1.037] calibrado 0.386[0.347,0.436] parametrico 0.057[0.044,0.073] exato 0.034[0.030,0.038] | falhas 1
+eps=0.1: dθ 21.6 | 5/5 1.00 | smin p10 25.8 | nominal 1.197[0.832,1.561] calibrado 0.420[0.325,0.547] parametrico 0.062[0.046,0.072] exato 0.038[0.030,0.046] | falhas 3
+eps=0.2: dθ 42.3 | 5/5 1.00 | smin p10 14.4 | nominal 1.408[1.112,1.815] calibrado 0.462[0.362,0.590] parametrico 0.076[0.056,0.124] exato 0.044[0.036,0.060] | falhas 10
+gamma=0.0: smin 62.8 | nominal 0.029 calibrado 0.386 parametrico 0.037 exato 0.029
+gamma=0.05: smin 59.6 | nominal 0.089 calibrado 0.460 parametrico 0.066 exato 0.042
+gamma=0.1: smin 56.6 | nominal 0.121 calibrado 0.476 parametrico 0.055 exato 0.038
+gamma=0.2: smin 50.9 | nominal 0.236 calibrado 0.560 parametrico 0.053 exato 0.040
+gamma=0.5: smin 37.3 | nominal 0.453 calibrado 0.682 parametrico 0.127 exato 0.052
+gamma=1.0: smin 23.4 | nominal 0.719 calibrado 0.596 parametrico 0.099 exato 0.093
+ok
